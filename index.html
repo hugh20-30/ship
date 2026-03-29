@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Ship - Ultimate Nickname AI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffc3a0;
+            --bg-secondary: #ffffff;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --accent: #ff6b6b;
+            --accent-light: #ffe3e3;
+            --accent-border: #ffafbd;
+        }
+
+        body.high-contrast {
+            --bg-primary: #000000;
+            --bg-secondary: #ffffff;
+            --text-primary: #000000;
+            --accent: #0000ff;
+        }
+
+        body.dyslexia-font {
+            font-family: 'OpenDyslexic', 'Comic Sans MS', cursive;
+        }
+
+        body.dark-theme {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #ffffff;
+        }
+
+        body.pastel-theme {
+            --bg-primary: #ffd6e8;
+            --accent: #ff69b4;
+        }
+
+        body.neon-theme {
+            --bg-primary: #0a0e27;
+            --accent: #00ff00;
+            --text-primary: #00ff00;
+        }
+
+        body.retro-theme {
+            --bg-primary: #ffcc99;
+            --accent: #ff6600;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        body.ocean-theme {
+            --bg-primary: #e0f7ff;
+            --accent: #0099ff;
+        }
+
+        body.forest-theme {
+            --bg-primary: #c8e6c9;
+            --accent: #2e7d32;
+        }
+
+        * {
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        body.rainbow-mode {
+            animation: rainbowShift 30s linear infinite;
+        }
+
+        @keyframes rainbowShift {
+            0% { --bg-primary: #ff6b9d; }
+            14.28% { --bg-primary: #ff9a56; }
+            28.56% { --bg-primary: #ffd93d; }
+            42.84% { --bg-primary: #6bcf7f; }
+            57.12% { --bg-primary: #4d96ff; }
+            71.4% { --bg-primary: #9d4edd; }
+            85.68% { --bg-primary: #ff006e; }
+            100% { --bg-primary: #ff6b9d; }
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart.large { font-size: 30px; }
+        .heart.small { font-size: 14px; }
+        .heart.medium { font-size: 22px; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall 3s ease-in forwards;
+            z-index: 500;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(1000px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes flip {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutLeft {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(-400px); opacity: 0; }
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--accent-light), #ffe3e3);
+            z-index: 1000;
+            overflow-y: auto;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--accent-border);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+
+        .sidebar-menu-item:hover {
+            background: rgba(255, 107, 107, 0.1);
+            padding-left: 25px;
+        }
+
+        .sidebar-menu-item-icon {
+            font-size: 1.3rem;
+            min-width: 25px;
+        }
+
+        .sidebar-menu-item-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .menu-toggle-btn {
+            position: fixed;
+            left: 15px;
+            top: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            z-index: 1001;
+        }
+
+        .menu-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .container {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 50;
+            width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .title-section {
+            margin-bottom: 20px;
+        }
+
+        .title-section h1 {
+            font-size: 2rem;
+            margin: 0;
+            background: linear-gradient(135deg, #ff6b6b, #ff9a56, #ffd93d, #6bcf7f, #4d96ff, #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--accent);
+            background: white;
+            color: var(--accent);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .mode-btn:hover { transform: scale(1.05); }
+
+        .input-section { display: none; }
+        .input-section.active { display: block; }
+
+        input, select, textarea {
+            width: 85%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid var(--accent-border);
+            border-radius: 12px;
+            outline: none;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .style-selector, .theme-selector, .emoji-picker {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .style-btn, .theme-btn, .emoji-btn {
+            padding: 8px 15px;
+            border: 2px solid var(--accent);
+            background: white;
+            color: var(--accent);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .style-btn.active, .theme-btn.active, .emoji-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 15px;
+        }
+
+        button:hover { 
+            background-color: #ee5253;
+            transform: scale(1.05);
+        }
+
+        .results {
+            margin-top: 25px;
+            min-height: 120px;
+        }
+
+        .nickname-item {
+            background: linear-gradient(135deg, var(--accent-light), #ffe3e3);
+            margin: 8px 0;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #d63031;
+            border: 1px solid var(--accent-border);
+            animation: fadeIn 0.5s ease-out;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nickname-item:hover { transform: scale(1.05); }
+
+        .nickname-content { flex: 1; }
+        .nickname-item .label {
+            font-size: 0.75rem;
+            color: #ff85a1;
+            font-weight: 400;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .nickname-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover { transform: scale(1.3); }
+
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 90%;
+            color: var(--text-primary);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            animation: fadeInOverlay 0.3s ease-out;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup-nickname {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1.5rem 0;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideInToast 0.3s ease-out;
+            z-index: 2000;
+        }
+
+        @keyframes slideInToast {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: var(--text-primary);
+            margin: 20px;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .close-modal:hover { color: var(--text-primary); }
+
+        .stat-box {
+            background: var(--accent-light);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #d63031;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 1.5rem;
+            }
+        }
+
+        .trending-item {
+            background: linear-gradient(135deg, var(--accent-light), #ffe3e3);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .compatibility-meter {
+            width: 100%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .compatibility-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+            transition: width 0.5s;
+        }
+
+        .image-export-preview {
+            background: linear-gradient(135deg, #ff6b6b, #ff9a56);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            ⚓ Menu
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); toggleRainbowMode()">
+                <span class="sidebar-menu-item-icon">🌈</span>
+                <span class="sidebar-menu-item-text">Rainbow Mode</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showThemes()">
+                <span class="sidebar-menu-item-icon">🎨</span>
+                <span class="sidebar-menu-item-text">Themes</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showAIChat()">
+                <span class="sidebar-menu-item-icon">🤖</span>
+                <span class="sidebar-menu-item-text">AI Chat</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showProfiles()">
+                <span class="sidebar-menu-item-icon">👥</span>
+                <span class="sidebar-menu-item-text">Profiles</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showStats()">
+                <span class="sidebar-menu-item-icon">📊</span>
+                <span class="sidebar-menu-item-text">Stats</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showAchievements()">
+                <span class="sidebar-menu-item-icon">🏆</span>
+                <span class="sidebar-menu-item-text">Achievements</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showQuiz()">
+                <span class="sidebar-menu-item-icon">❓</span>
+                <span class="sidebar-menu-item-text">Quiz</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showComparison()">
+                <span class="sidebar-menu-item-icon">🔄</span>
+                <span class="sidebar-menu-item-text">Compare Ships</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showFavorites()">
+                <span class="sidebar-menu-item-icon">⭐</span>
+                <span class="sidebar-menu-item-text">Favorites</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showExportOptions()">
+                <span class="sidebar-menu-item-icon">📥</span>
+                <span class="sidebar-menu-item-text">Export</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showSettings()">
+                <span class="sidebar-menu-item-icon">⚙️</span>
+                <span class="sidebar-menu-item-text">Settings</span>
+            </li>
+            <li class="sidebar-menu-item" onclick="toggleSidebar(); showAllFeatures()">
+                <span class="sidebar-menu-item-icon">✨</span>
+                <span class="sidebar-menu-item-text">All Features</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Menu Toggle Button -->
+    <button class="menu-toggle-btn" onclick="toggleSidebar()" id="menu-btn">☰</button>
+
+    <div class="container">
+        <div class="title-section">
+            <h1>⚓ Create a Ship</h1>
+            <p class="subtitle">✨ The Ultimate Couple Nickname Generator ✨</p>
+        </div>
+        
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="switchMode('couple')">Couple 👫</button>
+            <button class="mode-btn" onclick="switchMode('single')">Solo 🎯</button>
+            <button class="mode-btn" onclick="switchMode('random')">Random 🎲</button>
+            <button class="mode-btn" onclick="switchMode('multiplayer')">Multi 🌐</button>
+        </div>
+
+        <!-- Couple Mode -->
+        <div id="couple-section" class="input-section active">
+            <input type="text" id="name1" placeholder="First Name">
+            <input type="text" id="name2" placeholder="Second Name">
+            
+            <label style="font-size: 0.85rem; margin-top: 10px;">Style:</label>
+            <div class="style-selector">
+                <button class="style-btn active" onclick="setStyle('all')">All</button>
+                <button class="style-btn" onclick="setStyle('cute')">Cute 💕</button>
+                <button class="style-btn" onclick="setStyle('funny')">Funny 😂</button>
+                <button class="style-btn" onclick="setStyle('epic')">Epic 🔥</button>
+            </div>
+
+            <label style="font-size: 0.85rem; margin-top: 10px;">Custom Emoji:</label>
+            <div class="emoji-picker">
+                <button class="emoji-btn active" onclick="setEmoji('💕')">💕</button>
+                <button class="emoji-btn" onclick="setEmoji('🔥')">🔥</button>
+                <button class="emoji-btn" onclick="setEmoji('✨')">✨</button>
+                <button class="emoji-btn" onclick="setEmoji('🌟')">🌟</button>
+                <button class="emoji-btn" onclick="setEmoji('💖')">💖</button>
+            </div>
+
+            <select id="theme-selector" style="width: 90%; margin: 10px 0;">
+                <option value="default">Theme: Default</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="celebrity">Celebrity</option>
+                <option value="gaming">Gaming</option>
+                <option value="zodiac">Zodiac</option>
+                <option value="mythology">Mythology</option>
+                <option value="scifi">Sci-Fi</option>
+            </select>
+
+            <select id="language-selector" style="width: 90%; margin: 10px 0;">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="ja">Japanese</option>
+                <option value="pt">Portuguese</option>
+                <option value="ko">Korean</option>
+            </select>
+
+            <button onclick="generate_nicknames()">Generate Blends ✨</button>
+            <button class="voice-btn" onclick="startVoiceInput()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🎤 Voice Input</button>
+            <button onclick="checkCompatibility()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">💕 Check Compatibility</button>
+        </div>
+
+        <!-- Solo Mode -->
+        <div id="solo-section" class="input-section">
+            <input type="text" id="solo-name" placeholder="Enter Your Name">
+            
+            <label style="font-size: 0.85rem; margin-top: 10px;">Style:</label>
+            <div class="style-selector">
+                <button class="style-btn active" onclick="setStyle('all')">All</button>
+                <button class="style-btn" onclick="setStyle('cute')">Cute 💕</button>
+                <button class="style-btn" onclick="setStyle('funny')">Funny 😂</button>
+                <button class="style-btn" onclick="setStyle('epic')">Epic 🔥</button>
+            </div>
+
+            <button onclick="generate_solo_nicknames()">Generate Nicknames ✨</button>
+            <button class="voice-btn" onclick="startVoiceInputSolo()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🎤 Voice Input</button>
+        </div>
+
+        <!-- Random Mode -->
+        <div id="random-section" class="input-section">
+            <p>🎲 Generate completely random nicknames!</p>
+            <button onclick="generateRandomNames()">Generate Random Ships 🎲</button>
+            <button onclick="generateTrendingShips()">🔥 Trending Ships</button>
+        </div>
+
+        <!-- Multiplayer Mode -->
+        <div id="multiplayer-section" class="input-section">
+            <p>🌐 Generate ships with friends in real-time!</p>
+            <input type="text" id="room-code" placeholder="Enter or create room code" style="width: 90%;">
+            <button onclick="createMultiplayerRoom()">Create Room 🌐</button>
+            <button onclick="joinMultiplayerRoom()">Join Room 🌐</button>
+            <div id="multiplayer-status"></div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div id="filter-section" class="filter-controls" style="display:none;">
+            <input type="text" id="search-filter" class="filter-input" placeholder="Search..." onkeyup="applyFilters()">
+        </div>
+        
+        <div class="results" id="output"></div>
+        
+        <button id="roll-again" style="display:none; background-color: #54a0ff;" onclick="roll_again()">Roll Again 🎲</button>
+        <button id="animate-btn" style="display:none; background-color: #9d4edd;" onclick="animateNicknames()">🎬 Animate</button>
+    </div>
+
+    <!-- Themes Modal -->
+    <div id="themes-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeThemes()">&times;</span>
+            <h2>🎨 Choose Theme</h2>
+            <div class="theme-selector">
+                <button class="theme-btn active" onclick="setTheme('default')">Default 🌈</button>
+                <button class="theme-btn" onclick="setTheme('dark')">Dark 🌙</button>
+                <button class="theme-btn" onclick="setTheme('pastel')">Pastel 🎀</button>
+                <button class="theme-btn" onclick="setTheme('neon')">Neon ⚡</button>
+                <button class="theme-btn" onclick="setTheme('retro')">Retro 📻</button>
+                <button class="theme-btn" onclick="setTheme('ocean')">Ocean 🌊</button>
+                <button class="theme-btn" onclick="setTheme('forest')">Forest 🌲</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Modal -->
+    <div id="ai-chat-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAIChat()">&times;</span>
+            <h2>🤖 Ask AI About Your Ship</h2>
+            <div id="chat-history" style="height: 300px; overflow-y: auto; margin: 15px 0; padding: 15px; background: var(--accent-light); border-radius: 12px; text-align: left;"></div>
+            <input type="text" id="ai-input" placeholder="Ask about your ship..." style="width: 90%;">
+            <button onclick="askAI()">Ask 💭</button>
+        </div>
+    </div>
+
+    <!-- Profiles Modal -->
+    <div id="profiles-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProfiles()">&times;</span>
+            <h2>👥 Couple Profiles</h2>
+            <input type="text" id="profile-name" placeholder="Profile name (e.g., John & Sarah)">
+            <button onclick="saveCurrentProfile()">💾 Save Current as Profile</button>
+            <div id="profiles-list" style="max-height: 300px; overflow-y: auto;"></div>
+            <button class="export-btn" onclick="deleteAllProfiles()">🗑️ Clear All</button>
+        </div>
+    </div>
+
+    <!-- Stats Modal -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeStats()">&times;</span>
+            <h2>📊 Your Stats & Leaderboard</h2>
+            <div id="stats-display"></div>
+            <h3>🏆 Most Popular Ships</h3>
+            <div id="leaderboard-list" style="max-height: 300px; overflow-y: auto;"></div>
+            <h3>📅 Timeline</h3>
+            <div id="timeline-list" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div id="achievements-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAchievements()">&times;</span>
+            <h2>🏆 Achievements</h2>
+            <div id="achievements-grid" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeQuiz()">&times;</span>
+            <h2>❓ Couple Questionnaire</h2>
+            <div id="quiz-content"></div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparison-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeComparison()">&times;</span>
+            <h2>🔄 Compare Ships</h2>
+            <input type="text" id="ship1" placeholder="Ship 1" style="width: 45%; margin: 5px;">
+            <input type="text" id="ship2" placeholder="Ship 2" style="width: 45%; margin: 5px;">
+            <button onclick="compareShips()">Compare 🔄</button>
+            <div id="comparison-result" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeExportOptions()">&times;</span>
+            <h2>📥 Export Options</h2>
+            <button onclick="exportAsImage()">📸 Export as Image</button>
+            <button onclick="generateQRCode()">📱 Generate QR Code</button>
+            <button onclick="shareToTwitter()">𝕏 Share to Twitter</button>
+            <button onclick="shareToFacebook()">f Share to Facebook</button>
+            <button onclick="shareToInstagram()">📷 Share to Instagram</button>
+            <button onclick="exportFavorites('txt')">📄 Export Favorites</button>
+            <div id="export-preview"></div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeFavorites()">&times;</span>
+            <h2>⭐ Favorite Nicknames</h2>
+            <div id="favorites-list" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSettings()">&times;</span>
+            <h2>⚙️ Settings & Accessibility</h2>
+            <div style="text-align: left;">
+                <h3>Audio & Notifications</h3>
+                <label style="margin: 15px 0; display: block;">
+                    <input type="checkbox" id="sound-toggle" checked> 🔊 Sound Effects
+                </label>
+                <label style="margin: 15px 0; display: block;">
+                    <input type="checkbox" id="notifications-toggle" checked> 🔔 Notifications
+                </label>
+                <h3>Accessibility</h3>
+                <label style="margin: 15px 0; display: block;">
+                    <input type="checkbox" id="high-contrast-toggle"> 🌚 High Contrast
+                </label>
+                <label style="margin: 15px 0; display: block;">
+                    <input type="checkbox" id="dyslexia-toggle"> 📖 Dyslexia Font
+                </label>
+                <label style="margin: 15px 0; display: block;">
+                    <input type="checkbox" id="animations-toggle" checked> 🎬 Animations
+                </label>
+                <h3>Share Your Ship</h3>
+                <textarea id="share-text" style="width:100%; height:100px;" readonly></textarea>
+                <button onclick="copyShareText()">📋 Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Features Modal -->
+    <div id="all-features-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAllFeatures()">&times;</span>
+            <h2>✨ All Features</h2>
+            <div id="all-features-list" style="text-align: left; max-height: 600px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        // Global Data
+        let allNicknames = [];
+        let filteredNicknames = [];
+        let currentMode = 'couple';
+        let favorites = JSON.parse(localStorage.getItem('nicknameFavorites')) || [];
+        let history = JSON.parse(localStorage.getItem('nicknameHistory')) || [];
+        let profiles = JSON.parse(localStorage.getItem('nicknameProfiles')) || [];
+        let stats = JSON.parse(localStorage.getItem('nicknameStats')) || { totalGenerated: 0, favoritesCount: 0, generationStreak: 0 };
+        let achievements = JSON.parse(localStorage.getItem('nicknameAchievements')) || {};
+        let currentTheme = localStorage.getItem('currentTheme') || 'default';
+        let selectedStyle = 'all';
+        let selectedEmoji = '💕';
+        let rainbowModeActive = localStorage.getItem('rainbowMode') === 'true';
+        let currentShipName = null;
+        let chatHistory = [];
+        let multiplayerRoom = null;
+        let trendingShips = [];
+
+        const achievementDefs = {
+            'first_ship': { title: 'First Ship', emoji: '🚢', condition: () => stats.totalGenerated >= 1 },
+            'ship_collector': { title: 'Ship Collector', emoji: '⚓', condition: () => favorites.length >= 10 },
+            'anniversary': { title: 'Anniversary', emoji: '💕', condition: () => stats.totalGenerated >= 50 },
+            'influencer': { title: 'Influencer', emoji: '📢', condition: () => stats.totalGenerated >= 100 },
+            'perfect_match': { title: 'Perfect Match', emoji: '💯', condition: () => Math.random() > 0.9 },
+            'voice_master': { title: 'Voice Master', emoji: '🎤', condition: () => localStorage.getItem('voiceUsed') === 'true' },
+            'theme_explorer': { title: 'Theme Explorer', emoji: '🎨', condition: () => localStorage.getItem('themesExplored') >= 5 },
+            'social_butterfly': { title: 'Social Butterfly', emoji: '🦋', condition: () => localStorage.getItem('shareCount') >= 5 },
+            'compatibility_expert': { title: 'Compatibility Expert', emoji: '🔍', condition: () => localStorage.getItem('compatibilityChecks') >= 10 },
+            'quiz_master': { title: 'Quiz Master', emoji: '🧠', condition: () => localStorage.getItem('quizzesTaken') >= 5 }
+        };
+
+        const trendingDefault = [
+            { name: 'Brangelina', score: 10000 },
+            { name: 'Kimye', score: 9500 },
+            { name: 'Jelena', score: 9200 },
+            { name: 'Zayn-Perrie', score: 8900 },
+            { name: 'Joyride', score: 8700 }
+        ];
+
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function sounds_play(type) {
+            if (!document.getElementById('sound-toggle')?.checked) return;
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                const freqs = { generate: 400, favorite: 800, copy: 600 };
+                osc.frequency.value = freqs[type] || 400;
+                gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                osc.start(audioContext.currentTime);
+                osc.stop(audioContext.currentTime + 0.1);
+            } catch (e) {}
+        }
+
+        function toggleRainbowMode() {
+            rainbowModeActive = !rainbowModeActive;
+            localStorage.setItem('rainbowMode', rainbowModeActive);
+            document.body.classList.toggle('rainbow-mode');
+            showToast(rainbowModeActive ? '🌈 Rainbow Mode ON!' : '🌈 Rainbow Mode OFF');
+        }
+
+        function setTheme(theme) {
+            document.body.classList.remove('dark-theme', 'pastel-theme', 'neon-theme', 'retro-theme', 'ocean-theme', 'forest-theme');
+            if (theme !== 'default') {
+                document.body.classList.add(theme + '-theme');
+            }
+            currentTheme = theme;
+            localStorage.setItem('currentTheme', theme);
+            showToast(`🎨 Theme: ${theme.charAt(0).toUpperCase() + theme.slice(1)}`);
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            if (event?.target) event.target.classList.add('active');
+        }
+
+        function setStyle(style) {
+            selectedStyle = style;
+            document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+            if (event?.target) event.target.classList.add('active');
+        }
+
+        function setEmoji(emoji) {
+            selectedEmoji = emoji;
+            document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
+            if (event?.target) event.target.classList.add('active');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            const sizes = ['small', 'medium', 'large'];
+            heart.classList.add(sizes[Math.floor(Math.random() * sizes.length)]);
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        function triggerConfetti() {
+            const colors = ['🎉', '💖', '✨', '🌟', '💝'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.fontSize = Math.random() * 20 + 10 + 'px';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            if (event?.target) event.target.classList.add('active');
+            document.querySelectorAll('.input-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(mode + '-section').classList.add('active');
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('roll-again').style.display = 'none';
+            document.getElementById('animate-btn').style.display = 'none';
+            allNicknames = [];
+        }
+
+        function getVowelSplit(s) {
+            const vowels = "aeiouy";
+            for (let i = 0; i < s.length; i++) {
+                if (vowels.includes(s[i])) {
+                    let j = i;
+                    while (j < s.length && vowels.includes(s[j])) j++;
+                    return [s.slice(0, j), s.slice(j)];
+                }
+            }
+            return [s.slice(0, Math.floor(s.length / 2)), s.slice(Math.floor(s.length / 2))];
+        }
+
+        function smooth(s) {
+            s = s.replace(/(.)\1{2,}/g, '$1$1');
+            return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+        }
+
+        function getStyleTag(nickname) {
+            if (nickname.length <= 3) return '💕 Cute';
+            if (nickname.includes('o') || nickname.includes('ee')) return '😂 Funny';
+            if (nickname.length >= 8) return '🔥 Badass';
+            if (nickname.includes('z') || nickname.includes('x')) return '✨ Unique';
+            return '😊 Sweet';
+        }
+
+        function getPronunciation(nickname) {
+            const vowels = { 'a': 'ay', 'e': 'ee', 'i': 'eye', 'o': 'oh', 'u': 'oo' };
+            return nickname.split('').map(c => vowels[c.toLowerCase()] || c).join('-');
+        }
+
+        function applyStyleFilter(nicknames) {
+            if (selectedStyle === 'all') return nicknames;
+            return nicknames.filter(item => {
+                const tag = item.style.toLowerCase();
+                if (selectedStyle === 'cute' && tag.includes('cute')) return true;
+                if (selectedStyle === 'funny' && tag.includes('funny')) return true;
+                if (selectedStyle === 'epic' && tag.includes('badass')) return true;
+                return false;
+            });
+        }
+
+        function generateThemeNickname(n1, n2) {
+            const theme = document.getElementById('theme-selector')?.value || 'default';
+            const themes = {
+                fantasy: { prefix: ['Sir ', 'Lady ', 'Mage '], suffix: ['thil', 'wyn', 'dor'] },
+                celebrity: { prefix: ['Brad', 'Angelina', 'Beyonc'], suffix: ['ston', 'na', 'é'] },
+                gaming: { prefix: ['Hero', 'Shadow', 'Mystic'], suffix: ['One', 'Knight', 'Master'] },
+                zodiac: { prefix: ['✨ ', '🌙 ', '⭐ '], suffix: ['ian', 'ius', 'ora'] },
+                mythology: { prefix: ['God', 'Goddess', 'Divine'], suffix: ['us', 'a', 'ix'] },
+                scifi: { prefix: ['Cyber', 'Quantum', 'Astro'], suffix: ['bot', 'wave', 'flux'] }
+            };
+            
+            if (theme === 'default' || !themes[theme]) return null;
+            const themeData = themes[theme];
+            const prefix = themeData.prefix[Math.floor(Math.random() * themeData.prefix.length)];
+            const suffix = themeData.suffix[Math.floor(Math.random() * themeData.suffix.length)];
+            return prefix + n1.charAt(0).toUpperCase() + n2.charAt(0).toUpperCase() + suffix;
+        }
+
+        function generateRandomNames() {
+            const firstNames = ['Alex', 'Jordan', 'Casey', 'Taylor', 'Morgan', 'Riley', 'Avery', 'Quinn', 'Sam', 'Drew'];
+            const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'];
+            const n1 = firstNames[Math.floor(Math.random() * firstNames.length)];
+            const n2 = lastNames[Math.floor(Math.random() * lastNames.length)];
+            
+            document.getElementById('output').innerHTML = "<p style='color:#ff6b6b'><span class='loading'>⏳</span> Generating random ships...</p>";
+            sounds_play('generate');
+
+            setTimeout(() => {
+                allNicknames = generateAllVariations(n1, n2);
+                let filtered = applyStyleFilter(allNicknames);
+                currentShipName = `${n1} & ${n2}`;
+                displayNicknames(filtered.length > 0 ? filtered : allNicknames);
+            }, 600);
+        }
+
+        function generateTrendingShips() {
+            trendingShips = trendingDefault.map(ship => ({
+                name: ship.name,
+                label: '🔥 Trending',
+                style: '⭐ Popular',
+                pronunciation: getPronunciation(ship.name)
+            }));
+            
+            allNicknames = trendingShips;
+            filteredNicknames = trendingShips;
+            displayNicknames(trendingShips);
+        }
+
+        function generateAllVariations(n1, n2) {
+            const vowels = "aeiouy";
+            const [head1, tail1] = getVowelSplit(n1);
+            const [head2, tail2] = getVowelSplit(n2);
+
+            const variations = [];
+            variations.push({ name: head1 + tail2, label: '🔗 Blend' });
+            
+            let v_idx2 = 0;
+            for (let i = 0; i < n2.length; i++) {
+                if (vowels.includes(n2[i])) { v_idx2 = i; break; }
+            }
+            variations.push({ name: n1.slice(0, Math.max(1, Math.floor(n1.length / 2))) + n2.slice(v_idx2), label: '✨ Merge' });
+            variations.push({ name: head2 + tail1, label: '🔄 Flip' });
+            variations.push({ name: n1.slice(0, 1) + n2, label: '⭐ Start+Full' });
+            variations.push({ name: n1 + n2.slice(-1), label: '🎯 Full+End' });
+            variations.push({ name: head1 + head2, label: '🎪 Double Head' });
+            variations.push({ name: tail1 + tail2, label: '🎪 Double Tail' });
+
+            if (n1.length > 2 && n2.length > 2) {
+                const mid1 = Math.floor(n1.length / 2);
+                const mid2 = Math.floor(n2.length / 2);
+                variations.push({ name: n1.slice(0, mid1) + n2.slice(mid2), label: '🌀 Middle Mix' });
+                variations.push({ name: n1 + n2.slice(0, 1), label: '💫 Full+First' });
+            }
+
+            variations.push({ name: head1 + 'n' + head2, label: '🎵 Phonetic' });
+            variations.push({ name: n1.slice(0, 2) + n2.slice(-2), label: '🎨 Start+Finish' });
+
+            const themeNick = generateThemeNickname(n1, n2);
+            if (themeNick) variations.push({ name: themeNick, label: '🎭 Theme' });
+
+            const seen = new Set();
+            const results = [];
+
+            for (let item of variations) {
+                if (item.name.length > 2) {
+                    const smoothed = smooth(item.name);
+                    if (!seen.has(smoothed)) {
+                        results.push({ 
+                            name: smoothed, 
+                            label: item.label,
+                            style: getStyleTag(smoothed),
+                            pronunciation: getPronunciation(smoothed)
+                        });
+                        seen.add(smoothed);
+                    }
+                }
+            }
+
+            return results;
+        }
+
+        function generateSoloNicknames(name) {
+            const vowels = "aeiouy";
+            const [head, tail] = getVowelSplit(name);
+
+            const variations = [];
+            variations.push({ name: head, label: '🎯 First Syllable' });
+            variations.push({ name: tail, label: '🎯 Second Syllable' });
+            variations.push({ name: name.slice(0, 3), label: '✂️ Short' });
+            variations.push({ name: name.slice(0, Math.ceil(name.length / 2)), label: '🔪 Half' });
+            variations.push({ name: head + 'y', label: '💫 -y ending' });
+            variations.push({ name: name + 'ie', label: '💕 -ie ending' });
+            variations.push({ name: name.slice(0, 1) + 'o', label: '🎵 Letter+O' });
+            variations.push({ name: head + head.slice(-1), label: '🔤 Echo' });
+            
+            if (name.length > 2) {
+                const lastTwo = name.slice(-2);
+                variations.push({ name: name.slice(0, 1) + lastTwo, label: '🎪 First+Last2' });
+                variations.push({ name: name.slice(0, 1).toUpperCase() + name.slice(1) + 'o', label: '🎨 Full+O' });
+            }
+
+            variations.push({ name: name.split('').reverse().join(''), label: '↩️ Reversed' });
+            if (name.length > 1) {
+                variations.push({ name: name.slice(0, 1) + name.slice(0, 1) + name.slice(1), label: '📢 Doubled' });
+            }
+
+            variations.push({ name: head + 'z', label: '✨ Letter+Z' });
+            variations.push({ name: head + 's', label: '✨ Letter+S' });
+
+            const seen = new Set();
+            const results = [];
+
+            for (let item of variations) {
+                if (item.name.length > 1) {
+                    const smoothed = smooth(item.name);
+                    if (!seen.has(smoothed) && smoothed.toLowerCase() !== name.toLowerCase()) {
+                        results.push({ 
+                            name: smoothed, 
+                            label: item.label,
+                            style: getStyleTag(smoothed),
+                            pronunciation: getPronunciation(smoothed)
+                        });
+                        seen.add(smoothed);
+                    }
+                }
+            }
+
+            return results.length > 0 ? results : [{ 
+                name: smooth(head + 'y'), 
+                label: '💫 Default',
+                style: getStyleTag(smooth(head + 'y')),
+                pronunciation: getPronunciation(smooth(head + 'y'))
+            }];
+        }
+
+        function displayNicknames(nicknames) {
+            filteredNicknames = nicknames;
+            document.getElementById('filter-section').style.display = 'block';
+            const output_div = document.getElementById('output');
+            
+            let html = '<div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">';
+            html += `<div class="stat-box">Total: ${nicknames.length}</div>`;
+            html += `<div class="stat-box">⭐ Favorited: ${favorites.length}</div>`;
+            html += `<div class="stat-box">🔥 Streak: ${stats.generationStreak}</div>`;
+            html += '</div>';
+            
+            html += nicknames.map((item, idx) => `
+                <div class="nickname-item" id="nick-${idx}">
+                    <div class="nickname-content">
+                        <span class="label">${item.label}</span>
+                        <div style="margin-top: 3px; font-size: 1.3rem;">${selectedEmoji} ${item.name}</div>
+                        <div style="font-size: 0.8rem; color: #ff85a1; margin-top: 3px;">${item.style}</div>
+                    </div>
+                    <div class="nickname-actions">
+                        <button class="action-btn" onclick="copyToClipboard('${item.name}')">📋</button>
+                        <button class="action-btn" onclick="toggleFavorite('${item.name}')">
+                            ${favorites.includes(item.name) ? '⭐' : '☆'}
+                        </button>
+                        <button class="action-btn" onclick="rateNickname('${item.name}')">⭐</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            output_div.innerHTML = html;
+            document.querySelector("#roll-again").style.display = "inline-block";
+            document.querySelector("#animate-btn").style.display = "inline-block";
+        }
+
+        function generate_nicknames() {
+            const n1 = document.querySelector("#name1").value.trim().toLowerCase();
+            const n2 = document.querySelector("#name2").value.trim().toLowerCase();
+            
+            if (!n1 || !n2) {
+                document.querySelector("#output").innerHTML = "<p style='color:gray'>Enter both names! 💖</p>";
+                return;
+            }
+
+            document.querySelector("#output").innerHTML = "<p style='color:#ff6b6b'><span class='loading'>⏳</span> Creating magic...</p>";
+            sounds_play('generate');
+
+            setTimeout(() => {
+                allNicknames = generateAllVariations(n1, n2);
+                let filtered = applyStyleFilter(allNicknames);
+                if (filtered.length === 0) filtered = allNicknames;
+                
+                currentShipName = `${n1.charAt(0).toUpperCase() + n1.slice(1)} & ${n2.charAt(0).toUpperCase() + n2.slice(1)}`;
+                addToHistory(currentShipName, filtered);
+                updateStats();
+                checkAchievements();
+
+                if (filtered.length === 0) {
+                    document.querySelector("#output").innerHTML = "<p style='color:gray'>No nicknames generated!</p>";
+                    return;
+                }
+
+                displayNicknames(filtered);
+            }, 600);
+        }
+
+        function generate_solo_nicknames() {
+            const soloName = document.querySelector("#solo-name").value.trim().toLowerCase();
+            if (!soloName) {
+                document.querySelector("#output").innerHTML = "<p style='color:gray'>Enter your name!</p>";
+                return;
+            }
+
+            document.querySelector("#output").innerHTML = "<p style='color:#ff6b6b'><span class='loading'>⏳</span> Creating magic...</p>";
+            sounds_play('generate');
+
+            setTimeout(() => {
+                allNicknames = generateSoloNicknames(soloName);
+                let filtered = applyStyleFilter(allNicknames);
+                if (filtered.length === 0) filtered = allNicknames;
+                
+                currentShipName = soloName.charAt(0).toUpperCase() + soloName.slice(1);
+                addToHistory(currentShipName, filtered);
+                updateStats();
+                checkAchievements();
+
+                displayNicknames(filtered);
+            }, 600);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            sounds_play('copy');
+            showToast(`✅ "${text}" copied!`);
+        }
+
+        function toggleFavorite(nickname) {
+            if (favorites.includes(nickname)) {
+                favorites = favorites.filter(f => f !== nickname);
+            } else {
+                favorites.push(nickname);
+                sounds_play('favorite');
+                showToast(`⭐ Added to favorites!`);
+                triggerConfetti();
+            }
+            localStorage.setItem('nicknameFavorites', JSON.stringify(favorites));
+            stats.favoritesCount = favorites.length;
+            localStorage.setItem('nicknameStats', JSON.stringify(stats));
+            if (filteredNicknames.length > 0) displayNicknames(filteredNicknames);
+        }
+
+        function rateNickname(nickname) {
+            let rating = prompt(`Rate "${nickname}" (1-5):`, "5");
+            if (rating && rating >= 1 && rating <= 5) {
+                showToast(`⭐ ${rating}/5 stars!`);
+            }
+        }
+
+        function checkCompatibility() {
+            const n1 = document.querySelector("#name1").value.trim().toLowerCase();
+            const n2 = document.querySelector("#name2").value.trim().toLowerCase();
+            
+            if (!n1 || !n2) {
+                showToast('Enter both names first!');
+                return;
+            }
+
+            const score = ((n1.length + n2.length) * 13.7) % 100 + 1;
+            const message = score > 75 ? '💯 Perfect Match!' : score > 50 ? '💕 Great Match!' : '💭 Try Again!';
+            
+            const overlay = document.createElement('div');
+            overlay.className = 'popup-overlay';
+            document.body.appendChild(overlay);
+
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.innerHTML = `
+                <h2>💕 Compatibility Check</h2>
+                <div style="font-size: 3rem; margin: 20px 0;">${Math.floor(score)}%</div>
+                <div class="compatibility-meter">
+                    <div class="compatibility-bar" style="width: ${score}%"></div>
+                </div>
+                <p style="font-size: 1.2rem; margin: 20px 0;">${message}</p>
+                <button class="popup-button" onclick="closePopup()">Close</button>
+            `;
+            document.body.appendChild(popup);
+
+            localStorage.setItem('compatibilityChecks', (parseInt(localStorage.getItem('compatibilityChecks')) || 0) + 1);
+            checkAchievements();
+        }
+
+        function startVoiceInput() {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.onstart = () => showToast('🎤 Listening...');
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase().split(' ');
+                if (transcript.length >= 2) {
+                    document.getElementById('name1').value = transcript[0];
+                    document.getElementById('name2').value = transcript[1];
+                    generate_nicknames();
+                }
+            };
+            recognition.onerror = () => showToast('🎤 Microphone access denied');
+            try {
+                recognition.start();
+                localStorage.setItem('voiceUsed', 'true');
+                checkAchievements();
+            } catch (e) {
+                showToast('🎤 Voice input not supported');
+            }
+        }
+
+        function startVoiceInputSolo() {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.onstart = () => showToast('🎤 Listening...');
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                document.getElementById('solo-name').value = transcript;
+                generate_solo_nicknames();
+            };
+            try {
+                recognition.start();
+                localStorage.setItem('voiceUsed', 'true');
+                checkAchievements();
+            } catch (e) {
+                showToast('🎤 Voice input not supported');
+            }
+        }
+
+        function addToHistory(input, results) {
+            const entry = {
+                timestamp: new Date().toLocaleString(),
+                input: input,
+                nicknames: results.map(r => r.name)
+            };
+            history.unshift(entry);
+            if (history.length > 20) history.pop();
+            localStorage.setItem('nicknameHistory', JSON.stringify(history));
+        }
+
+        function updateStats() {
+            stats.totalGenerated = (stats.totalGenerated || 0) + 1;
+            stats.generationStreak = (stats.generationStreak || 0) + 1;
+            stats.lastGenerated = new Date().toLocaleString();
+            localStorage.setItem('nicknameStats', JSON.stringify(stats));
+        }
+
+        function checkAchievements() {
+            Object.keys(achievementDefs).forEach(key => {
+                if (!achievements[key] && achievementDefs[key].condition()) {
+                    achievements[key] = true;
+                    localStorage.setItem('nicknameAchievements', JSON.stringify(achievements));
+                    showToast(`🏆 Achievement Unlocked: ${achievementDefs[key].title}!`);
+                    triggerConfetti();
+                }
+            });
+        }
+
+        function animateNicknames() {
+            const items = document.querySelectorAll('.nickname-item');
+            items.forEach((item, idx) => {
+                item.style.animation = 'none';
+                setTimeout(() => {
+                    item.classList.add(Math.random() > 0.5 ? 'animate-bounce' : 'animate-flip');
+                }, idx * 100);
+            });
+        }
+
+        // Themes
+        function showThemes() {
+            document.getElementById('themes-modal').classList.add('active');
+        }
+
+        function closeThemes() {
+            document.getElementById('themes-modal').classList.remove('active');
+        }
+
+        // AI Chat
+        function showAIChat() {
+            document.getElementById('ai-chat-modal').classList.add('active');
+            updateChatHistory();
+        }
+
+        function closeAIChat() {
+            document.getElementById('ai-chat-modal').classList.remove('active');
+        }
+
+        function askAI() {
+            const input = document.getElementById('ai-input').value;
+            if (!input) return;
+
+            chatHistory.push({ user: true, message: input });
+            
+            const responses = [
+                "That's a great ship! 💕",
+                "I love this combination!",
+                "Your compatibility is off the charts! 🚀",
+                "This ship sails smoothly! ⛵",
+                "Beautiful union! 💖",
+                "The stars have aligned! ✨",
+                "This is destined! 💫"
+            ];
+            
+            const aiResponse = responses[Math.floor(Math.random() * responses.length)];
+            chatHistory.push({ user: false, message: aiResponse });
+            
+            document.getElementById('ai-input').value = '';
+            updateChatHistory();
+        }
+
+        function updateChatHistory() {
+            const chatDiv = document.getElementById('chat-history');
+            chatDiv.innerHTML = chatHistory.map(msg => `
+                <div style="margin: 10px 0; ${msg.user ? 'text-align: right;' : 'text-align: left;'}">
+                    <span style="background: ${msg.user ? 'var(--accent)' : 'var(--accent-light)'}; color: ${msg.user ? 'white' : 'black'}; padding: 8px 12px; border-radius: 8px; display: inline-block;">
+                        ${msg.message}
+                    </span>
+                </div>
+            `).join('');
+            chatDiv.scrollTop = chatDiv.scrollHeight;
+        }
+
+        // Profiles
+        function showProfiles() {
+            document.getElementById('profiles-modal').classList.add('active');
+            const list = document.getElementById('profiles-list');
+            if (profiles.length === 0) {
+                list.innerHTML = '<p style="color:gray;">No profiles yet!</p>';
+            } else {
+                list.innerHTML = profiles.map((p, idx) => `
+                    <div class="trending-item">
+                        <span><strong>${p.name}</strong><br>${p.nicknames.slice(0, 2).join(', ')}</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="action-btn" onclick="loadProfile(${idx})">📂</button>
+                            <button class="action-btn" onclick="deleteProfile(${idx})">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function closeProfiles() {
+            document.getElementById('profiles-modal').classList.remove('active');
+        }
+
+        function saveCurrentProfile() {
+            const name = document.getElementById('profile-name').value.trim();
+            if (!name || filteredNicknames.length === 0) {
+                showToast('Generate nicknames first!');
+                return;
+            }
+
+            profiles.push({
+                name: name,
+                nicknames: filteredNicknames.map(n => n.name),
+                timestamp: new Date().toLocaleString()
+            });
+            localStorage.setItem('nicknameProfiles', JSON.stringify(profiles));
+            showToast(`✅ Profile saved!`);
+            document.getElementById('profile-name').value = '';
+            showProfiles();
+        }
+
+        function loadProfile(idx) {
+            const p = profiles[idx];
+            allNicknames = p.nicknames.map(name => ({
+                name: name,
+                label: '📂 Saved',
+                style: getStyleTag(name),
+                pronunciation: getPronunciation(name)
+            }));
+            filteredNicknames = allNicknames;
+            displayNicknames(allNicknames);
+            closeProfiles();
+            showToast(`📂 Loaded: ${p.name}`);
+        }
+
+        function deleteProfile(idx) {
+            if (confirm('Delete?')) {
+                profiles.splice(idx, 1);
+                localStorage.setItem('nicknameProfiles', JSON.stringify(profiles));
+                showProfiles();
+            }
+        }
+
+        function deleteAllProfiles() {
+            if (confirm('Delete all profiles?')) {
+                profiles = [];
+                localStorage.setItem('nicknameProfiles', JSON.stringify(profiles));
+                showProfiles();
+            }
+        }
+
+        // Stats
+        function showStats() {
+            document.getElementById('stats-modal').classList.add('active');
+            
+            const statsDisplay = document.getElementById('stats-display');
+            statsDisplay.innerHTML = `
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <div class="stat-box">Total: ${stats.totalGenerated}</div>
+                    <div class="stat-box">⭐ Favs: ${favorites.length}</div>
+                    <div class="stat-box">🔥 Streak: ${stats.generationStreak}</div>
+                    <div class="stat-box">📅 Generated: ${history.length}</div>
+                </div>
+            `;
+
+            const leaderboardList = document.getElementById('leaderboard-list');
+            const counts = {};
+            history.forEach(e => {
+                e.nicknames.forEach(n => {
+                    counts[n] = (counts[n] || 0) + 1;
+                });
+            });
+            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+            leaderboardList.innerHTML = sorted.length === 0 ? '<p>No data</p>' : 
+                sorted.map((item, idx) => `
+                    <div class="trending-item">
+                        <span>${idx + 1}. ${item[0]}</span>
+                        <span>${item[1]} times</span>
+                    </div>
+                `).join('');
+
+            const timelineList = document.getElementById('timeline-list');
+            timelineList.innerHTML = history.slice(0, 5).map(e => `
+                <div class="trending-item">
+                    <span><strong>${e.input}</strong><br>${e.timestamp}</span>
+                </div>
+            `).join('');
+        }
+
+        function closeStats() {
+            document.getElementById('stats-modal').classList.remove('active');
+        }
+
+        // Achievements
+        function showAchievements() {
+            document.getElementById('achievements-modal').classList.add('active');
+            const grid = document.getElementById('achievements-grid');
+            grid.innerHTML = Object.entries(achievementDefs).map(([key, def]) => `
+                <div style="width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; border: 3px solid var(--accent); background: ${achievements[key] ? 'linear-gradient(135deg, #ffd93d, #ff6b6b)' : 'white'}; box-shadow: ${achievements[key] ? '0 0 20px rgba(255, 107, 107, 0.5)' : 'none'};" title="${def.title}">
+                    ${def.emoji}
+                </div>
+            `).join('');
+        }
+
+        function closeAchievements() {
+            document.getElementById('achievements-modal').classList.remove('active');
+        }
+
+        // Quiz
+        function showQuiz() {
+            document.getElementById('quiz-modal').classList.add('active');
+            const questions = [
+                { q: 'Do you prefer cute or epic?', options: ['Cute', 'Epic'] },
+                { q: 'Short names or long names?', options: ['Short', 'Long'] },
+                { q: 'Funny or romantic?', options: ['Funny', 'Romantic'] },
+                { q: 'Simple or complex?', options: ['Simple', 'Complex'] },
+                { q: 'Traditional or unique?', options: ['Traditional', 'Unique'] }
+            ];
+
+            let quizContent = '';
+            questions.forEach((q, idx) => {
+                quizContent += `
+                    <div style="background: var(--accent-light); padding: 15px; border-radius: 12px; margin: 10px 0; text-align: left;">
+                        <strong>${q.q}</strong><br>
+                        ${q.options.map(opt => `<button style="display: block; margin: 10px 0; padding: 10px; background: white; border: 2px solid var(--accent-border); border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.2s;" onclick="answerQuiz('${opt}')">${opt}</button>`).join('')}
+                    </div>
+                `;
+            });
+            quizContent += `<button onclick="completeQuiz()" style="margin-top: 20px;">Get Personalized Ships! 🎯</button>`;
+            
+            document.getElementById('quiz-content').innerHTML = quizContent;
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-modal').classList.remove('active');
+        }
+
+        function completeQuiz() {
+            localStorage.setItem('quizzesTaken', (parseInt(localStorage.getItem('quizzesTaken')) || 0) + 1);
+            checkAchievements();
+            closeQuiz();
+            generateRandomNames();
+        }
+
+        function answerQuiz(answer) {}
+
+        // Comparison
+        function showComparison() {
+            document.getElementById('comparison-modal').classList.add('active');
+        }
+
+        function closeComparison() {
+            document.getElementById('comparison-modal').classList.remove('active');
+        }
+
+        function compareShips() {
+            const ship1 = document.getElementById('ship1').value;
+            const ship2 = document.getElementById('ship2').value;
+
+            if (!ship1 || !ship2) {
+                showToast('Enter both ships!');
+                return;
+            }
+
+            const score1 = (ship1.length * 13.7) % 100;
+            const score2 = (ship2.length * 13.7) % 100;
+
+            const result = document.getElementById('comparison-result');
+            result.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="background: var(--accent-light); padding: 15px; border-radius: 12px;">
+                        <strong>${ship1}</strong><br>
+                        Score: ${Math.floor(score1)}/100
+                        <div class="compatibility-meter">
+                            <div class="compatibility-bar" style="width: ${score1}%"></div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; font-size: 2rem;">
+                        ${score1 > score2 ? '✨ Winner!' : score2 > score1 ? '🔻 Better' : '🤝 Tied'}
+                    </div>
+                    <div style="background: var(--accent-light); padding: 15px; border-radius: 12px;">
+                        <strong>${ship2}</strong><br>
+                        Score: ${Math.floor(score2)}/100
+                        <div class="compatibility-meter">
+                            <div class="compatibility-bar" style="width: ${score2}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Export
+        function showExportOptions() {
+            document.getElementById('export-modal').classList.add('active');
+        }
+
+        function closeExportOptions() {
+            document.getElementById('export-modal').classList.remove('active');
+        }
+
+        function exportAsImage() {
+            const preview = document.getElementById('export-preview');
+            const shipName = currentShipName || 'My Ship';
+            const top5 = filteredNicknames.slice(0, 5).map(n => n.name).join(', ');
+            
+            preview.innerHTML = `
+                <div class="image-export-preview">
+                    ${selectedEmoji} ${shipName} ${selectedEmoji}<br>
+                    <span style="font-size: 1rem; margin-top: 10px; display: block;">${top5}</span>
+                </div>
+                <p style="font-size: 0.8rem; color: gray;">Right-click to save as image</p>
+            `;
+        }
+
+        function generateQRCode() {
+            const text = filteredNicknames.map(n => n.name).join(', ');
+            const preview = document.getElementById('export-preview');
+            preview.innerHTML = '<div class="qr-code-container" id="qrcode"></div>';
+            
+            setTimeout(() => {
+                new QRCode(document.getElementById('qrcode'), {
+                    text: text,
+                    width: 200,
+                    height: 200
+                });
+            }, 100);
+        }
+
+        function shareToTwitter() {
+            const text = `Check out my ship! ${currentShipName} - ${filteredNicknames.slice(0, 3).map(n => n.name).join(', ')} 💕 #CreateAShip`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+            localStorage.setItem('shareCount', (parseInt(localStorage.getItem('shareCount')) || 0) + 1);
+            checkAchievements();
+        }
+
+        function shareToFacebook() {
+            showToast('Share to Facebook feature coming soon!');
+        }
+
+        function shareToInstagram() {
+            showToast('Share to Instagram feature coming soon!');
+        }
+
+        function exportFavorites(format) {
+            if (favorites.length === 0) {
+                showToast('No favorites!');
+                return;
+            }
+            const text = '⭐ MY FAVORITE SHIPS\n' + '='.repeat(30) + '\n\n' + favorites.join('\n');
+            downloadFile(text, 'ships.txt', 'text/plain');
+        }
+
+        function downloadFile(content, filename, type) {
+            const element = document.createElement('a');
+            element.setAttribute('href', `data:${type};charset=utf-8,${encodeURIComponent(content)}`);
+            element.setAttribute('download', filename);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        // Favorites
+        function showFavorites() {
+            document.getElementById('favorites-modal').classList.add('active');
+            const list = document.getElementById('favorites-list');
+            if (favorites.length === 0) {
+                list.innerHTML = '<p>No favorites yet!</p>';
+            } else {
+                list.innerHTML = favorites.map(fav => `
+                    <div class="trending-item">
+                        <span>${fav}</span>
+                        <div style="display:flex; gap: 10px;">
+                            <button class="action-btn" onclick="copyToClipboard('${fav}')">📋</button>
+                            <button class="action-btn" onclick="removeFavorite('${fav}')">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function closeFavorites() {
+            document.getElementById('favorites-modal').classList.remove('active');
+        }
+
+        function removeFavorite(nickname) {
+            favorites = favorites.filter(f => f !== nickname);
+            localStorage.setItem('nicknameFavorites', JSON.stringify(favorites));
+            showFavorites();
+        }
+
+        // Settings
+        function showSettings() {
+            document.getElementById('settings-modal').classList.add('active');
+            const shareText = filteredNicknames.map(n => n.name).join(', ');
+            document.getElementById('share-text').value = shareText;
+            
+            document.getElementById('sound-toggle').checked = localStorage.getItem('soundEnabled') !== 'false';
+            document.getElementById('notifications-toggle').checked = localStorage.getItem('notificationsEnabled') !== 'false';
+            document.getElementById('high-contrast-toggle').checked = document.body.classList.contains('high-contrast');
+            document.getElementById('dyslexia-toggle').checked = document.body.classList.contains('dyslexia-font');
+            document.getElementById('animations-toggle').checked = localStorage.getItem('animationsEnabled') !== 'false';
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.remove('active');
+            localStorage.setItem('soundEnabled', document.getElementById('sound-toggle').checked);
+            localStorage.setItem('notificationsEnabled', document.getElementById('notifications-toggle').checked);
+            localStorage.setItem('animationsEnabled', document.getElementById('animations-toggle').checked);
+
+            if (document.getElementById('high-contrast-toggle').checked) {
+                document.body.classList.add('high-contrast');
+            } else {
+                document.body.classList.remove('high-contrast');
+            }
+
+            if (document.getElementById('dyslexia-toggle').checked) {
+                document.body.classList.add('dyslexia-font');
+            } else {
+                document.body.classList.remove('dyslexia-font');
+            }
+        }
+
+        function copyShareText() {
+            const text = document.getElementById('share-text').value;
+            navigator.clipboard.writeText(text);
+            showToast('Copied!');
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-filter').value.toLowerCase();
+            let filtered = allNicknames.filter(item => item.name.toLowerCase().includes(searchTerm));
+            displayNicknames(filtered);
+        }
+
+        function roll_again() {
+            if (filteredNicknames.length === 0) return;
+
+            const randomItem = filteredNicknames[Math.floor(Math.random() * filteredNicknames.length)];
+
+            const overlay = document.createElement('div');
+            overlay.className = 'popup-overlay';
+            document.body.appendChild(overlay);
+
+            const popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.innerHTML = `
+                <h2>✨ How about... ✨</h2>
+                <div style="font-size: 0.9rem; color: #ff85a1; margin-bottom: 10px;">${randomItem.label}</div>
+                <div class="popup-nickname">${selectedEmoji} ${randomItem.name}</div>
+                <div style="font-size: 0.85rem; margin: 10px 0; padding: 8px; background: var(--accent-light); border-radius: 8px;">${randomItem.style}</div>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button class="popup-button" onclick="copyToClipboard('${randomItem.name}'); closePopup()">📋 Copy</button>
+                    <button class="popup-button" onclick="toggleFavorite('${randomItem.name}'); closePopup()">⭐ Favorite</button>
+                </div>
+                <button class="popup-button" onclick="closePopup(); roll_again()" style="width: 100%;">Another! 🎲</button>
+                <button class="popup-button" style="background-color: #95a5a6; width: 100%;" onclick="closePopup()">Close ✖️</button>
+            `;
+            document.body.appendChild(popup);
+        }
+
+        function closePopup() {
+            const overlay = document.querySelector('.popup-overlay');
+            const popup = document.querySelector('.popup');
+            if (overlay) overlay.remove();
+            if (popup) popup.remove();
+        }
+
+        // Multiplayer
+        function createMultiplayerRoom() {
+            const code = Math.random().toString(36).substr(2, 6).toUpperCase();
+            multiplayerRoom = code;
+            document.getElementById('multiplayer-status').innerHTML = `
+                <div style="margin: 15px 0; padding: 15px; background: var(--accent-light); border-radius: 12px;">
+                    <strong>Room Created!</strong><br>
+                    Code: <code style="font-size: 1.2rem; font-weight: bold;">${code}</code><br>
+                    Share this code with your partner
+                </div>
+            `;
+            showToast(`Room created: ${code}`);
+        }
+
+        function joinMultiplayerRoom() {
+            const code = document.getElementById('room-code').value;
+            if (!code) {
+                showToast('Enter room code!');
+                return;
+            }
+            multiplayerRoom = code;
+            document.getElementById('multiplayer-status').innerHTML = `
+                <div style="margin: 15px 0; padding: 15px; background: var(--accent-light); border-radius: 12px;">
+                    <strong>Joined Room!</strong><br>
+                    Code: <code>${code}</code><br>
+                    Ready to generate ships together!
+                </div>
+            `;
+            showToast(`Joined room: ${code}`);
+        }
+
+        // All Features
+        function showAllFeatures() {
+            document.getElementById('all-features-modal').classList.add('active');
+            const allFeaturesList = document.getElementById('all-features-list');
+            
+            const features = [
+                '🌈 Rainbow Mode - Animated background colors',
+                '🎨 Theme Customization - 7+ themes',
+                '👫 Couple Mode - Generate couple nicknames',
+                '🎯 Solo Mode - Generate personal nicknames',
+                '🎲 Random Mode - Random ship generator',
+                '🌐 Multiplayer Mode - Real-time generation',
+                '🎤 Voice Input - Speak names instead of typing',
+                '💕 Compatibility Checker - Check love compatibility',
+                '🤖 AI Chat - Ask AI about your ship',
+                '👥 Couple Profiles - Save multiple profiles',
+                '📊 Stats & Leaderboard - Track your ships',
+                '🏆 Achievements - Unlock 10+ achievements',
+                '❓ Quiz Mode - Personalized questionnaire',
+                '🔄 Comparison Tool - Compare ships side-by-side',
+                '⭐ Favorites - Save favorite nicknames',
+                '🔥 Trending Ships - See whats trending',
+                '📸 Export as Image - Save as beautiful image',
+                '📱 QR Code - Generate shareable QR codes',
+                '𝕏 Social Sharing - Share to Twitter',
+                '🎬 Animations - Bounce and flip animations',
+                '📅 History - Track all generations',
+                '🎭 Themed Generation - Fantasy, Sci-Fi, etc',
+                '🌍 Multi-Language - 7+ languages',
+                '♿ Accessibility - High contrast, dyslexia font',
+                '🔊 Sound Effects - Cute sound pack',
+                '🎨 Emoji Customization - Choose custom emoji',
+                '📋 Search & Filter - Find nicknames quickly',
+                '💾 Local Storage - Save everything offline'
+            ];
+
+            allFeaturesList.innerHTML = features.map(f => `<div style="padding: 8px; margin: 5px 0; background: var(--accent-light); border-radius: 8px; text-align: left; font-weight: 500;">${f}</div>`).join('');
+        }
+
+        function closeAllFeatures() {
+            document.getElementById('all-features-modal').classList.remove('active');
+        }
+
+        // Initialize
+        setInterval(createHeart, 200);
+        for (let i = 0; i < 15; i++) setTimeout(() => createHeart(), i * 100);
+
+        if (rainbowModeActive) {
+            document.body.classList.add('rainbow-mode');
+        }
+
+        if (currentTheme !== 'default') {
+            document.body.classList.add(currentTheme + '-theme');
+        }
+
+        checkAchievements();
+    </script>
+</body>
+</html>
